@@ -206,25 +206,25 @@ end
 --#region [[ reserve_slots ]]
 
 PkmnDip.eff.reserve_joker_slot = function()
-  if not PkmnDip.slots_reserved then PkmnDip.slots_reserved = {} end
-  PkmnDip.slots_reserved['jokers'] = (PkmnDip.slots_reserved['jokers'] or 0) + 1
+  if not PkmnDip.vars.slots_reserved then PkmnDip.vars.slots_reserved = {} end
+  PkmnDip.vars.slots_reserved['jokers'] = (PkmnDip.vars.slots_reserved['jokers'] or 0) + 1
 end
 
 PkmnDip.eff.release_reserved_slots = function(area)
-  if not PkmnDip.slots_reserved or not next(PkmnDip.slots_reserved) then return end
+  if not PkmnDip.vars.slots_reserved or not next(PkmnDip.vars.slots_reserved) then return end
   if not area then
-    for a, _ in pairs(PkmnDip.slots_reserved) do
-      PkmnDip.slots_reserved[a] = nil
+    for a, _ in pairs(PkmnDip.vars.slots_reserved) do
+      PkmnDip.vars.slots_reserved[a] = nil
     end
-  elseif PkmnDip.slots_reserved[area] then
-    PkmnDip.slots_reserved[area] = nil
+  elseif PkmnDip.vars.slots_reserved[area] then
+    PkmnDip.vars.slots_reserved[area] = nil
   end
 end
 
 PkmnDip.Hook("around", CardArea, 'count_property', function(orig, self, property, ...)
   local ret = orig(self, property, ...)
-  if property == 'extra_slots_used' and PkmnDip.slots_reserved and next(PkmnDip.slots_reserved) then
-    for area, amt in pairs(PkmnDip.slots_reserved) do
+  if property == 'extra_slots_used' and PkmnDip.vars.slots_reserved and next(PkmnDip.vars.slots_reserved) then
+    for area, amt in pairs(PkmnDip.vars.slots_reserved) do
       if self == G[area] then ret = (ret or 0) + amt end
       break
     end

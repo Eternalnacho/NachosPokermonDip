@@ -42,8 +42,8 @@ local palafin = {
   calculate = function(self, card, context)
     if context.joker_main then
       if not context.blueprint then
-        PkmnDip.palafin = PkmnDip.palafin or {}
-        PkmnDip.palafin[card.unique_val] = card
+        PkmnDip.vars.palafin_stored = PkmnDip.vars.palafin_stored or {}
+        PkmnDip.vars.palafin_stored[card.unique_val] = card
         PkmnDip.defer(function()
           SMODS.calculate_effect({
             message = localize('poke_flipturn_ex'),
@@ -82,6 +82,7 @@ local palafin_hero = {
     if context.joker_main then
       return { chips = card.ability.extra.chips1 }
     end
+
     if context.before then
       return {
         message = PkmnDip.con.is_bonus(context.scoring_hand[1])
@@ -90,6 +91,7 @@ local palafin_hero = {
         colour = G.C.CHIPS
       }
     end
+
     if context.individual and context.cardarea == G.play and context.other_card == context.scoring_hand[1] then
       local other = context.other_card
       other.ability.perma_bonus = other.ability.perma_bonus or 0
@@ -99,6 +101,7 @@ local palafin_hero = {
         other.ability.perma_x_mult = other.ability.perma_x_mult + card.ability.extra.Xmult_multi
       end
     end
+
     if context.beat_boss and not context.blueprint then
       return {
         message = pokermon.evolve(card, 'j_nacho_palafin', true),
@@ -111,7 +114,25 @@ local palafin_hero = {
   end
 }
 
+local function init()
+  PkmnDip.Hook("before", SMODS.current_mod, "calculate", function(self, context)
+    -- Palafin Transformation Sequence lmaooooooo
+    if context.end_of_round and PkmnDip.vars.palafin_stored then
+      for _, c in pairs(PkmnDip.vars.palafin_stored) do
+        PkmnDip.defer(function()
+          local new_card = SMODS.copy_card(c)
+          SMODS.calculate_effect({ message = pokermon.evolve(new_card, 'j_nacho_palafin_hero', true) }, new_card)
+          SMODS.calculate_effect({ message = localize('poke_transform_success'), colour = G.C.CHIPS }, new_card)
+        end, { blockable = true, delay = 0.2 })
+      end
+      PkmnDip.defer(PkmnDip.eff.release_reserved_slots, { blockable = true })
+      PkmnDip.vars.palafin_stored = nil
+    end
+  end)
+end
+
 return {
   config_key = "finizen",
+  init = init,
   list = { finizen, palafin, palafin_hero }
 }

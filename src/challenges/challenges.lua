@@ -68,7 +68,22 @@ if PkmnDip.config.skwovet then list[#list + 1] = hibernation end
 if PkmnDip.config.carbink then list[#list + 1] = gems end
 if PkmnDip.config.goomy then list[#list + 1] = goomygoomy end
 
+local function init()
+  PkmnDip.Hook("before", SMODS.current_mod, "calculate", function(self, context)
+      -- Sinnoh Adventure challenge
+    if G.GAME.modifiers.sinnoh_adv and context.starting_shop then
+      for _, starter in ipairs { 'turtwig', 'chimchar', 'piplup' } do
+        local shop_card = SMODS.create_card({ set = 'Joker', key = 'j_nacho_' .. starter, area = G.shop_jokers })
+        G.shop_jokers:emplace(shop_card)
+        create_shop_card_ui(shop_card)
+      end
+      G.GAME.modifiers.sinnoh_adv = nil
+    end
+  end)
+end
+
 return {
   name = "Challenges",
+  init = init,
   list = list
 }

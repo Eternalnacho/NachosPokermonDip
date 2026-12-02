@@ -9,26 +9,8 @@ SMODS.current_mod.set_debuff = function(card)
 end
 
 SMODS.current_mod.calculate = function(self, context)
-  if G.GAME.modifiers.sinnoh_adv and context.starting_shop then
-    for _, starter in ipairs { 'turtwig', 'chimchar', 'piplup' } do
-      local shop_card = SMODS.create_card({ set = 'Joker', key = 'j_nacho_' .. starter, area = G.shop_jokers })
-      G.shop_jokers:emplace(shop_card)
-      create_shop_card_ui(shop_card)
-    end
-    G.GAME.modifiers.sinnoh_adv = nil
-  end
-
-  -- Palafin Transformation Sequence lmaooooooo
-  if context.end_of_round and PkmnDip.palafin then
-    for _, c in pairs(PkmnDip.palafin) do
-      PkmnDip.defer(function()
-        local new_card = SMODS.copy_card(c)
-        SMODS.calculate_effect({ message = pokermon.evolve(new_card, 'j_nacho_palafin_hero', true) }, new_card)
-        SMODS.calculate_effect({ message = localize('poke_transform_success'), colour = G.C.CHIPS }, new_card)
-      end, { blockable = true, delay = 0.2 })
-    end
-    PkmnDip.defer(PkmnDip.eff.release_reserved_slots, { blockable = true })
-    PkmnDip.palafin = nil
+  if context.tag_triggered then
+    G.GAME.pkmndip_tags_triggered = (G.GAME.pkmndip_tags_triggered or 0) + 1
   end
 end
 
@@ -39,10 +21,10 @@ SMODS.current_mod.reset_game_globals = function(run_start)
         G.GAME.banned_keys[center.key] = true
       end
     end)
-
-    PkmnDip.slots_reserved = {}
-    PkmnDip.palafin = nil
   end
+
+  G.GAME.pkmndip_tags_triggered = 0
+  PkmnDip.vars = {}
 end
 
 PkmnDip.attach_mega = function(center, target, config_key)

@@ -1,6 +1,8 @@
 PkmnDip = {
   config = SMODS.current_mod.config,
-  config_list = { main = {}}
+  config_list = { main = {} },
+
+  vars = {},
 }
 
 SMODS.current_mod.optional_features = { retrigger_joker = true, quantum_enhancements = true }
