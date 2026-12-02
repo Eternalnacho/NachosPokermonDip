@@ -11,7 +11,7 @@ end
 SMODS.current_mod.calculate = function(self, context)
   if G.GAME.modifiers.sinnoh_adv and context.starting_shop then
     for _, starter in ipairs { 'turtwig', 'chimchar', 'piplup' } do
-      local shop_card = SMODS.create_card({set = 'Joker', key = 'j_nacho_'..starter, area = G.shop_jokers})
+      local shop_card = SMODS.create_card({ set = 'Joker', key = 'j_nacho_' .. starter, area = G.shop_jokers })
       G.shop_jokers:emplace(shop_card)
       create_shop_card_ui(shop_card)
     end
@@ -27,14 +27,14 @@ SMODS.current_mod.calculate = function(self, context)
         SMODS.calculate_effect({ message = localize('poke_transform_success'), colour = G.C.CHIPS }, new_card)
       end, { blockable = true, delay = 0.2 })
     end
-    PkmnDip.defer(PkmnDip.eff.release_reserved_slots, { blockable = true } )
+    PkmnDip.defer(PkmnDip.eff.release_reserved_slots, { blockable = true })
     PkmnDip.palafin = nil
   end
 end
 
 SMODS.current_mod.reset_game_globals = function(run_start)
   if run_start then
-    PkmnDip.utils.for_each(G.P_CENTERS, function(center) 
+    PkmnDip.utils.for_each(G.P_CENTERS, function(center)
       if center.nacho_config_key and not PkmnDip.config[center.nacho_config_key] then
         G.GAME.banned_keys[center.key] = true
       end
@@ -61,6 +61,7 @@ PkmnDip.attach_gmax = function(center, target, config_key)
   pokermon.add_to_family(target:sub(6, -1), center.name)
 end
 
+-- BFP Collab Badge Hooks
 PkmnDip.Hook('around', SMODS, 'create_mod_badges', function(orig, obj, badges)
   if obj and obj.nacho_from_bfp then
     obj.mod = {
@@ -87,8 +88,8 @@ PkmnDip.use_better_fossil_ui = function()
         if line:find("Ancient") and PkmnDip.config.use_better_fossil_ui then
           line = line:gsub('(C:%w+)', '%1,s:1.1')
         end
-        loc_text.text[#loc_text.text+1] = {line}
-        text_parsed[#text_parsed+1] = {loc_parse_string(line)}
+        loc_text.text[#loc_text.text + 1] = { line }
+        text_parsed[#text_parsed + 1] = { loc_parse_string(line) }
       else
         table.insert(loc_text.text[#loc_text.text], '     ' .. line)
         table.insert(text_parsed[#text_parsed], loc_parse_string('     ' .. line))
@@ -98,7 +99,7 @@ PkmnDip.use_better_fossil_ui = function()
     G.localization.descriptions.Joker[center .. '_bf'].text_parsed = text_parsed
     local center_loc_vars = G.P_CENTERS[center].loc_vars
     local prefix = G.P_CENTERS[center].poke_custom_prefix or "poke"
-    SMODS.Joker:take_ownership(prefix..'_'..G.P_CENTERS[center].name, {
+    SMODS.Joker:take_ownership(prefix .. '_' .. G.P_CENTERS[center].name, {
       loc_vars = function(self, info_queue, card)
         local ret = center_loc_vars(self, info_queue, card)
         if PkmnDip.config.use_better_fossil_ui then ret.key = self.key .. "_bf" end
