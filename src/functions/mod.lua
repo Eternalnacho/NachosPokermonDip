@@ -21,10 +21,11 @@ SMODS.current_mod.reset_game_globals = function(run_start)
         G.GAME.banned_keys[center.key] = true
       end
     end)
-  end
 
-  G.GAME.pkmndip_tags_triggered = 0
-  PkmnDip.vars = {}
+
+    G.GAME.pkmndip_tags_triggered = 0
+    PkmnDip.vars = {}
+  end
 end
 
 PkmnDip.attach_mega = function(center, target, config_key)

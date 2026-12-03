@@ -207,6 +207,31 @@ return {
           "{C:inactive}({C:green}#2# in #3#{C:inactive} to be {C:dark_edition}Shiny{C:inactive}){}",
         }
       },
+      j_nacho_cottonee = {
+        name = "Cottonee",
+        text = {
+          "{C:mult}+#1#{} Mult for each {C:attention}Tag{}",
+          "used this run",
+          "{C:inactive}(Currently {C:mult}+#2#{C:inactive} Mult)",
+          "{br:2}ERROR - CONTACT STEAK",
+          "If {C:attention}first hand{} of round",
+          "defeats the {C:attention}Blind{},",
+          "create a {C:attention}random Tag{}",
+          "{C:inactive,s:0.8}(Evolves with a {C:attention,s:0.8}Sun Stone{C:inactive,s:0.8})"
+        }
+      },
+      j_nacho_whimsicott = {
+        name = "Whimsicott",
+        text = {
+          "{C:mult}+#1#{} Mult for each {C:attention}Tag{}",
+          "used this run",
+          "{C:inactive}(Currently {C:mult}+#2#{C:inactive} Mult)",
+          "{br:2}ERROR - CONTACT STEAK",
+          "If {C:attention}first hand{} of round defeats",
+          "the {C:attention}Blind{} or {C:attention}Blind{} is skipped,",
+          "create a {C:attention}Double Tag{}",
+        }
+      },
       j_nacho_hisuian_zorua = {
         name = "{s:0.6}Hisuian{}Zorua",
         text = {

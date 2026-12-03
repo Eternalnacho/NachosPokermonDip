@@ -11,6 +11,7 @@ return {
   snover = true,
   victini = true,
   audino = true,
+  cottonee = true,
   hisuian_zorua = true,
   solosis = true,
   clauncher = true,

@@ -184,25 +184,6 @@ end
 --#endregion [[ create_joker ]]
 
 
---#region [[ vanish_joker ]]
-
-PkmnDip.eff.vanish_joker = function(card)
-  PkmnDip.defer(function()
-    play_sound('tarot1')
-    card.T.r = -0.2
-    card:juice_up(0.3, 0.4)
-    card.states.drag.is = true
-    card.children.center.pinch.x = true
-    PkmnDip.defer(function()
-      card:remove()
-      PkmnDip.eff.reserve_joker_slot()
-    end, { delay = 0.3 })
-  end, { blockable = true })
-end
-
---#endregion [[ vanish_joker ]]
-
-
 --#region [[ reserve_slots ]]
 
 PkmnDip.eff.reserve_joker_slot = function()
@@ -232,4 +213,35 @@ PkmnDip.Hook("around", CardArea, 'count_property', function(orig, self, property
   return ret
 end)
 
+--#region [[ vanish_joker ]]
+
+PkmnDip.eff.vanish_joker = function(card)
+  PkmnDip.defer(function()
+    play_sound('tarot1')
+    card.T.r = -0.2
+    card:juice_up(0.3, 0.4)
+    card.states.drag.is = true
+    card.children.center.pinch.x = true
+    PkmnDip.defer(function()
+      card:remove()
+      PkmnDip.eff.reserve_joker_slot()
+    end, { delay = 0.3 })
+  end, { blockable = true })
+end
+
+--#endregion [[ vanish_joker ]]
+
 --#endregion [[ reserve_slots ]]
+
+
+--#region [[ tags ]]
+
+PkmnDip.eff.add_tag = function(tag_key)
+  if G.P_TAGS[tag_key] then
+    add_tag(G.P_TAGS[tag_key])
+    play_sound('generic1', 0.9 + math.random()*0.1, 0.8)
+    play_sound('holo1', 1.2 + math.random()*0.1, 0.4)
+  end
+end
+
+--#endregion [[ tags ]]
