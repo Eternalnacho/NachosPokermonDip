@@ -42,15 +42,16 @@ local palafin = {
   calculate = function(self, card, context)
     if context.joker_main then
       if not context.blueprint then
-        PkmnDip.vars.palafin_stored = PkmnDip.vars.palafin_stored or {}
-        PkmnDip.vars.palafin_stored[card.unique_val] = card
-        PkmnDip.defer(function()
+        local flip_turn = function()
+          PkmnDip.vars.palafin_stored = PkmnDip.vars.palafin_stored or {}
+          PkmnDip.vars.palafin_stored[card.unique_val] = card
           SMODS.calculate_effect({
             message = localize('poke_flipturn_ex'),
-            colour = G.C.CHIPS,
+            colour = G.C.CHIPS
           }, card)
           PkmnDip.eff.vanish_joker(card)
-        end)
+        end
+        PkmnDip.defer(flip_turn)
       end
       return { chips = card.ability.extra.chips }
     end
@@ -117,16 +118,16 @@ local palafin_hero = {
 local function init()
   PkmnDip.Hook("before", SMODS.current_mod, "calculate", function(self, context)
     -- Palafin Transformation Sequence lmaooooooo
-    if context.end_of_round and PkmnDip.vars.palafin_stored then
+    if context.end_of_round and context.main_eval and next(PkmnDip.vars.palafin_stored or {}) then
       for _, c in pairs(PkmnDip.vars.palafin_stored) do
         PkmnDip.defer(function()
+          PkmnDip.eff.release_reserved_slots('jokers', 1)
           local new_card = SMODS.copy_card(c)
           SMODS.calculate_effect({ message = pokermon.evolve(new_card, 'j_nacho_palafin_hero', true) }, new_card)
           SMODS.calculate_effect({ message = localize('poke_transform_success'), colour = G.C.CHIPS }, new_card)
         end, { blockable = true, delay = 0.2 })
       end
-      PkmnDip.defer(PkmnDip.eff.release_reserved_slots, { blockable = true })
-      PkmnDip.vars.palafin_stored = nil
+      PkmnDip.defer(function() PkmnDip.vars.palafin_stored = nil end, { blockable = true })
     end
   end)
 end

@@ -191,20 +191,19 @@ PkmnDip.eff.reserve_joker_slot = function()
   PkmnDip.vars.slots_reserved['jokers'] = (PkmnDip.vars.slots_reserved['jokers'] or 0) + 1
 end
 
-PkmnDip.eff.release_reserved_slots = function(area)
-  if not PkmnDip.vars.slots_reserved or not next(PkmnDip.vars.slots_reserved) then return end
-  if not area then
-    for a, _ in pairs(PkmnDip.vars.slots_reserved) do
-      PkmnDip.vars.slots_reserved[a] = nil
-    end
-  elseif PkmnDip.vars.slots_reserved[area] then
-    PkmnDip.vars.slots_reserved[area] = nil
+PkmnDip.eff.release_reserved_slots = function(area, amt)
+  if not PkmnDip.vars.slots_reserved then return end
+  if not area then PkmnDip.vars.slots_reserved = {}
+  elseif not amt then PkmnDip.vars.slots_reserved[area] = 0
+  else
+    local current = PkmnDip.vars.slots_reserved[area]
+    PkmnDip.vars.slots_reserved[area] = math.max(current - amt, 0)
   end
 end
 
 PkmnDip.Hook("around", CardArea, 'count_property', function(orig, self, property, ...)
   local ret = orig(self, property, ...)
-  if property == 'extra_slots_used' and PkmnDip.vars.slots_reserved and next(PkmnDip.vars.slots_reserved) then
+  if property == 'extra_slots_used' and type(PkmnDip.vars.slots_reserved) == "table" then
     for area, amt in pairs(PkmnDip.vars.slots_reserved) do
       if self == G[area] then ret = (ret or 0) + amt end
       break
