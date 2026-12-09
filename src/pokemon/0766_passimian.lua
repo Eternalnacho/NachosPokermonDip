@@ -9,8 +9,8 @@ local passimian={
       return { key = vars.key or received.key, vars = vars.vars } 
     end
   end,
-  rarity = 3,
-  cost = 8,
+  rarity = 2,
+  cost = 6,
   stage = "Basic",
   ptype = "Fighting",
   perishable_compat = false,
@@ -55,7 +55,6 @@ for _, func in pairs({
   "add_to_deck",
   "remove_from_deck",
   "calc_dollar_bonus",
-  "calc_scaling"
 }) do
   passimian[func] = function(self, card, ...)
     local received = self:get_received(card)
@@ -104,6 +103,9 @@ passimian.receive_card = function(self, card, to_key, context)
       PkmnDip.update_pass_joker_display(card)
       card:update_joker_display(false, true)
     end
+
+    -- Remove target from G.GAME.used_jokers if it's there
+    if G.GAME.used_jokers[to_key] then G.GAME.used_jokers[to_key] = nil end
 
     -- play the funny noises
     local edition = context and context.card and context.card.edition
