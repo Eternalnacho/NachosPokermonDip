@@ -51,9 +51,9 @@ local terapagos_terastal={
   end,
   calculate = function(self, card, context)
     if context.using_consumeable and context.consumeable.ability.name == 'teraorb' and card == pokermon.find_leftmost_or_highlighted() then
-      pokermon.energy.increase(card, pokermon.get_type(card))
+      pokermon.energy.energize(card)
       PkmnDip.utils.for_each(G.jokers.cards, function(joker) pokermon.apply_type_sticker(joker, card.ability.extra.ptype) end)
-      if pokermon.energy.get_total_energy(card) >= 6 then
+      if pokermon.energy.get_count(card) >= 6 then
         pokermon.evolve(card, 'j_nacho_terapagos_stellar')
       end
     end
@@ -105,12 +105,12 @@ local terapagos_stellar={
     if context.using_consumeable and context.consumeable.ability.name == 'teraorb' and card == pokermon.find_leftmost_or_highlighted() then
       PkmnDip.utils.for_each(G.jokers.cards,
         function(joker)
-          pokermon.energy.increase(joker, pokermon.get_type(joker))
+          pokermon.energy.energize(joker)
           pokermon.apply_type_sticker(joker, "Stellar")
         end)
     end
     if context.other_joker and pokermon.is_type(context.other_joker, "Stellar") then
-      local xmult = 1 + card.ability.extra.Xmult_mod * pokermon.energy.get_total_energy(context.other_joker)
+      local xmult = 1 + card.ability.extra.Xmult_mod * pokermon.energy.get_count(context.other_joker)
       if xmult > 1 then return { Xmult = xmult, card = context.other_joker } end
     end
   end,
@@ -166,9 +166,9 @@ local init = function()
     -- [1] = ref_table, [2] = ref_value (func), [3] = return value
     {pokermon, 'type_sticker_applied', "Stellar"},
     {pokermon, 'is_type', true},
-    {pokermon.energy, 'energy_matches', true},
+    {pokermon.energy, 'matches_etype', true},
     {pokermon.energy, 'get_matching_energy', 'c_poke_colorless_energy'}
-  } do 
+  } do
     PkmnDip.Hook("before", func[1], func[2], function(card, ...)
       if card and card.ability and card.ability['stellar_sticker'] then return func[3] end
     end)

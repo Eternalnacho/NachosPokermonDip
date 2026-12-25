@@ -34,6 +34,6 @@ jd_def["j_nacho_terapagos_stellar"] = {
     end,
     mod_function = function(card, mod_joker)
         return { x_mult = (pokermon.is_type(card, "Stellar") and
-          (1 + mod_joker.ability.extra.Xmult_mod * pokermon.energy.get_total_energy(card)) ^ JokerDisplay.calculate_joker_triggers(mod_joker)) }
+          (1 + mod_joker.ability.extra.Xmult_mod * pokermon.energy.get_count(card)) ^ JokerDisplay.calculate_joker_triggers(mod_joker)) }
     end
 }

@@ -5,8 +5,8 @@ local passimian={
   loc_vars = function(self, info_queue, card)
     local received = self:get_received(card)
     if received then
-      local vars = received.loc_vars and received:loc_vars(info_queue, card) or {}
-      return { key = vars.key or received.key, vars = vars.vars } 
+      local vars = received.loc_vars and type(received.loc_vars) == "function" and received:loc_vars(info_queue, card) or {}
+      return { key = vars.key or received.key, vars = vars.vars or {} } 
     end
   end,
   rarity = 2,
@@ -154,11 +154,12 @@ local init = function()
   end)
   
   -- pokermon.energy.energize hook
-  PkmnDip.Hook("around", pokermon.energy, 'energize', function(orig, card, etype, evolving, silent, amount, center, ...) 
+  PkmnDip.Hook("around", pokermon.energy, 'energize', function(orig, card, amount, etype, args, ...)
+    if not args then args = {} end
     if card.config.center.key == 'j_nacho_passimian' and card.ability.received_card then
-      center = card.config.center:get_received(card)
+      args.center = card.config.center:get_received(card)
     end
-    return orig(card, etype, evolving, silent, amount, center, ...)
+    return orig(card, amount, etype, args, ...)
   end)  
 end
 

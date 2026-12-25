@@ -1,4 +1,4 @@
-local get_ecount = pokermon.energy.get_total_energy
+local get_ecount = pokermon.energy.get_count
 local total_ecount = function(key)
   local count = 0
   local add_total = function(joker) count = count + get_ecount(joker) end

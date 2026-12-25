@@ -29,11 +29,7 @@ local mega_gallade = {
   calculate = function(self, card, context)
     if context.using_consumeable and context.consumeable.ability.set == 'poke_item' then
       local target = pseudorandom_element(G.jokers.cards, 'mega_gallade')
-      if type(target.ability.extra) == 'table' then
-        target.ability.extra.e_limit_up = target.ability.extra.e_limit_up and target.ability.extra.e_limit_up + 1 or 1
-      else
-        target.ability.extra = { e_limit_up = 1 }
-      end
+      target.ability.poke_e_limit_up = (target.ability.poke_e_limit_up or 0) + 1
       return {
         message = localize('k_upgrade_ex'),
         message_card = target

@@ -1,0 +1,11 @@
+{
+    "name": "Nacho's Pokermon Dip",
+    "version_number": "1.8.0",
+    "website_url": "https://github.com/Eternalnacho/NachosPokermonDip",
+    "description": "An add-on mod for Pokermon",
+    "dependencies": [
+        "Steamodded-Steamodded-26.829.0",
+        "Thunderstore-lovely-0.9.0",
+        "Pokermon-Pokermon-3.9.1"
+    ]
+}

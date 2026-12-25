@@ -1,4 +1,4 @@
-local has_energy = function(joker) return pokermon.energy.get_total_energy(joker) > 0 end
+local has_energy = function(joker) return pokermon.energy.get_count(joker) > 0 end
 
 -- Mega Gardevoir 282-1
 local mega_gardevoir = {
