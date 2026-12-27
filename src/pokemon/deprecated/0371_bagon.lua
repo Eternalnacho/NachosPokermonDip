@@ -227,7 +227,7 @@ local mega_salamence={
   name = "mega_salamence",
   config = {extra = {Xmult = 1.5, retriggers = 1}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.Xmult}}
   end,
   loc_txt = {

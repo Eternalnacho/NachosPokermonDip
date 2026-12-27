@@ -17,7 +17,7 @@ local mega_gardevoir = {
     }
   },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     local a = center.ability.extra
     local xmult = a.Xmult
     for _, v in pairs(G.GAME.hands) do

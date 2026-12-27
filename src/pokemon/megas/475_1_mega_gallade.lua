@@ -17,7 +17,7 @@ local mega_gallade = {
     }
   },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = { center.ability.extra.e_limit, center.ability.extra.Xmult }}
   end,
   rarity = "poke_mega",
