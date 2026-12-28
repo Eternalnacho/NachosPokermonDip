@@ -154,12 +154,12 @@ local init = function()
   end)
   
   -- pokermon.energy.energize hook
-  PkmnDip.Hook("around", pokermon.energy, 'energize', function(orig, card, amount, etype, args, ...)
+  PkmnDip.Hook("around", pokermon.energy, 'energize', function(orig, card, amount, args, ...)
     if not args then args = {} end
     if card.config.center.key == 'j_nacho_passimian' and card.ability.received_card then
       args.center = card.config.center:get_received(card)
     end
-    return orig(card, amount, etype, args, ...)
+    return orig(card, amount, args, ...)
   end)  
 end
 
